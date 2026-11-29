@@ -3,38 +3,85 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ReceiptFlow CSV Pro</title>
+  <title>ReceiptFlow CSV — Pro Receipt & Expense Converter</title>
   <style>
-    body { margin: 0; font-family: system-ui, sans-serif; background: #070d19; color: #f8fafc; padding: 14px; }
-    .wrap { max-width: 860px; margin: 0 auto; }
-    .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    h1 { margin: 0; font-size: 24px; }
-    .sub { color: #94a3b8; font-size: 13px; margin: 3px 0 0; }
-    .bar { display: flex; gap: 8px; flex-wrap: wrap; }
-    select, input, button { border-radius: 9px; padding: 9px 12px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid #253454; font-family: inherit; }
-    select, input { background: #0f172a; color: #f8fafc; }
-    input { cursor: text; }
-    .card { background: #0f172a; border: 1px solid #253454; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
-    textarea { width: 100%; min-height: 115px; box-sizing: border-box; background: #070d19; color: #f8fafc; border: 1px solid #334155; border-radius: 10px; padding: 10px; font-size: 14px; margin: 8px 0 10px; font-family: inherit; }
+    :root {
+      --bg: #060b14;
+      --card: #0d1526;
+      --card-2: #131f38;
+      --border: #223254;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-ink: #031926;
+      --ok: #34d399;
+      --err: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top right, #102447 0%, var(--bg) 55%);
+      color: var(--text);
+      padding: 14px;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 940px; margin: 0 auto; }
+    .top {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .brand h1 { margin: 0; font-size: 24px; font-weight: 800; }
+    .brand p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+    .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    select, input, button, textarea {
+      font-family: inherit; border-radius: 10px; border: 1px solid var(--border);
+      color: var(--text); font-size: 13px;
+    }
+    select, input { background: var(--card); padding: 9px 12px; font-weight: 600; }
+    input { cursor: text; font-weight: 400; }
+    .lang-btn {
+      background: var(--card-2); color: var(--accent); border-color: var(--accent);
+      padding: 9px 14px; font-weight: 800; cursor: pointer;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    }
+    label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    textarea {
+      width: 100%; min-height: 115px; background: var(--bg);
+      padding: 11px; font-size: 14px; resize: vertical; margin-bottom: 10px;
+    }
+    textarea:focus, input:focus, select:focus { outline: none; border-color: var(--accent); }
     .btns { display: flex; gap: 8px; flex-wrap: wrap; }
-    .main { background: #38bdf8; color: #041c2c; border: none; }
-    .alt { background: #162036; color: #f8fafc; }
-    .del { background: #3b1620; color: #fda4af; border: 1px solid #881337; padding: 5px 9px; font-size: 12px; }
-    .head-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-    .total { font-size: 15px; font-weight: 800; color: #38bdf8; }
-    .tbl-box { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { border: 1px solid #253454; padding: 8px; text-align: inherit; white-space: nowrap; }
-    th { background: #162036; color: #bae6fd; }
-    #st { margin-top: 8px; font-size: 13px; color: #34d399; }
+    button { padding: 9px 13px; font-weight: 700; cursor: pointer; }
+    .main { background: var(--accent); color: var(--accent-ink); border: none; }
+    .alt { background: var(--card-2); color: var(--text); }
+    .del {
+      background: rgba(251, 113, 133, 0.14); color: var(--err);
+      border-color: rgba(251, 113, 133, 0.35); padding: 5px 9px; font-size: 12px;
+    }
+    .summary {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .totals { font-size: 14px; font-weight: 800; color: var(--accent); }
+    .tbl-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--bg); }
+    th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: inherit; white-space: nowrap; }
+    th { background: var(--card-2); color: #bae6fd; cursor: pointer; user-select: none; }
+    td[contenteditable="true"]:focus { outline: 2px solid var(--accent); background: var(--card-2); }
+    #st { margin-top: 8px; font-size: 13px; color: var(--ok); min-height: 18px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="top">
-      <div>
+      <div class="brand">
         <h1>ReceiptFlow CSV</h1>
-        <p class="sub" id="sub">أداة ذكية لتحويل الإيصالات والمصروفات إلى CSV بجميع العملات</p>
+        <p id="sub">تحويل احترافي للإيصالات والمصروفات إلى CSV بجميع العملات العربية والانجليزية</p>
       </div>
       <div class="bar">
         <select id="cur">
@@ -62,13 +109,13 @@
           <option value="CHF">فرنك سويسري (CHF)</option>
           <option value="JPY">ين ياباني (JPY)</option>
         </select>
-        <button type="button" class="alt" id="langBtn">English</button>
+        <button type="button" class="lang-btn" id="langBtn">English</button>
       </div>
     </div>
 
     <div class="card">
-      <label id="lbl" for="inp">ألصق الإيصالات أو المصاريف (سطر لكل عملية):</label>
-      <textarea id="inp" placeholder="2026-11-29 | سوبرماركت | 250 EGP"></textarea>
+      <label id="lbl" for="inp">ألصق الإيصالات أو المصروفات (سطر لكل عملية بأي ترتيب):</label>
+      <textarea id="inp" placeholder="2026-11-29 | سوبرماركت | 250 EGP&#10;Coffee Shop | $5.50 | 2026-11-29"></textarea>
       <div class="btns">
         <button type="button" class="main" id="convBtn">تحويل إلى جدول</button>
         <button type="button" class="alt" id="sampBtn">تحميل عينة</button>
@@ -81,19 +128,20 @@
     </div>
 
     <div class="card">
-      <div class="head-row">
-        <div class="total" id="tot">الإجمالي: 0.00 EGP (0)</div>
+      <div class="summary">
+        <div class="totals" id="tot">الإجمالي: 0.00 EGP (0)</div>
         <input type="text" id="srch" placeholder="بحث في الجدول..." />
       </div>
-      <div class="tbl-box">
+      <div class="tbl-wrap">
         <table>
           <thead>
             <tr>
-              <th id="h1">التاريخ</th>
-              <th id="h2">الجهة / الوصف</th>
-              <th id="h3">المبلغ</th>
-              <th id="h4">العملة</th>
-              <th id="h5">إجراء</th>
+              <th id="h1" data-col="0">التاريخ ↕</th>
+              <th id="h2" data-col="1">الجهة / الوصف ↕</th>
+              <th id="h3" data-col="2">المبلغ ↕</th>
+              <th id="h4" data-col="3">العملة ↕</th>
+              <th id="h5" data-col="4">الفئة ↕</th>
+              <th id="h6">إجراء</th>
             </tr>
           </thead>
           <tbody id="tb"></tbody>
@@ -103,52 +151,94 @@
   </div>
 
   <script>
-    const KEY = "receiptflow_v3_data";
+    const KEY = "receiptflow_pro_v4";
     let lang = "ar";
-    const D = {
-      ar: { dir: "rtl", btn: "English", sub: "أداة ذكية لتحويل الإيصالات والمصروفات إلى CSV بجميع العملات", lbl: "ألصق الإيصالات أو المصاريف (سطر لكل عملية):", conv: "تحويل إلى جدول", samp: "تحميل عينة", add: "+ إضافة صف", dl: "تنزيل CSV", copy: "نسخ الجدول", clr: "مسح الكل", srch: "بحث في الجدول...", tot: "الإجمالي", h1: "التاريخ", h2: "الجهة / الوصف", h3: "المبلغ", h4: "العملة", h5: "إجراء", del: "حذف", ok: "تم التحويل بنجاح.", added: "تمت إضافة صف.", copied: "تم نسخ الجدول.", cleared: "تم مسح الكل." },
-      en: { dir: "ltr", btn: "العربية", sub: "Smart receipt & expense to CSV converter across all currencies", lbl: "Paste receipts or expenses (one per line):", conv: "Convert to Table", samp: "Load Sample", add: "+ Add Row", dl: "Download CSV", copy: "Copy Table", clr: "Clear All", srch: "Search table...", tot: "Total", h1: "Date", h2: "Description", h3: "Amount", h4: "Currency", h5: "Action", del: "Delete", ok: "Converted successfully.", added: "Row added.", copied: "Table copied.", cleared: "Cleared all." }
+    let sortDir = 1;
+
+    const T = {
+      ar: {
+        dir: "rtl", btn: "English",
+        sub: "تحويل احترافي للإيصالات والمصروفات إلى CSV بجميع العملات العربية والانجليزية",
+        lbl: "ألصق الإيصالات أو المصروفات (سطر لكل عملية بأي ترتيب):",
+        conv: "تحويل إلى جدول", samp: "تحميل عينة", add: "+ إضافة صف",
+        dl: "تنزيل CSV", copy: "نسخ الجدول", clr: "مسح الكل", srch: "بحث في الجدول...",
+        tot: "الإجمالي", h1: "التاريخ ↕", h2: "الجهة / الوصف ↕", h3: "المبلغ ↕",
+        h4: "العملة ↕", h5: "الفئة ↕", h6: "إجراء", del: "حذف",
+        ok: "تم التحويل والترتيب التلقائي بنجاح.", added: "تمت إضافة صف.",
+        copied: "تم نسخ الجدول.", cleared: "تم مسح الكل."
+      },
+      en: {
+        dir: "ltr", btn: "العربية",
+        sub: "Pro receipt & expense to CSV converter across Arabic, Egyptian & English currencies",
+        lbl: "Paste receipts or expenses (one per line in any order):",
+        conv: "Convert to Table", samp: "Load Sample", add: "+ Add Row",
+        dl: "Download CSV", copy: "Copy Table", clr: "Clear All", srch: "Search table...",
+        tot: "Total", h1: "Date ↕", h2: "Merchant / Description ↕", h3: "Amount ↕",
+        h4: "Currency ↕", h5: "Category ↕", h6: "Action", del: "Delete",
+        ok: "Converted and auto-parsed successfully.", added: "Row added.",
+        copied: "Table copied.", cleared: "Cleared all."
+      }
     };
 
-    const inp = document.getElementById("inp"), tb = document.getElementById("tb"), cur = document.getElementById("cur"), st = document.getElementById("st"), srch = document.getElementById("srch");
+    const inp = document.getElementById("inp"), tb = document.getElementById("tb"),
+          cur = document.getElementById("cur"), st = document.getElementById("st"),
+          srch = document.getElementById("srch");
 
     function findCur(line) {
       const u = line.toUpperCase();
       for (const c of ["EGP","SAR","AED","KWD","QAR","BHD","OMR","JOD","MAD","TND","DZD","IQD","LBP","LYD","SDG","YER","USD","EUR","GBP","CAD","AUD","CHF","JPY"]) {
         if (u.includes(c)) return c;
       }
-      if (line.includes("ج.م")) return "EGP";
+      if (line.includes("ج.م") || line.includes("جنيه")) return "EGP";
+      if (line.includes("ر.س") || line.includes("ريال")) return "SAR";
+      if (line.includes("د.إ") || line.includes("درهم")) return "AED";
       if (line.includes("$")) return "USD";
       if (line.includes("€")) return "EUR";
       if (line.includes("£")) return "GBP";
       return cur.value;
     }
 
+    function guessCategory(desc) {
+      const s = desc.toLowerCase();
+      if (/coffee|cafe|food|restaurant|grocery|سوبرماركت|قهوة|مطعم|أكل|غذا/.test(s)) return lang === "ar" ? "طعام وتسوق" : "Food & Grocery";
+      if (/internet|bill|electric|water|phone|نت|كهرباء|فاتورة|اشتراك/.test(s)) return lang === "ar" ? "فواتير وخدمات" : "Bills & Utilities";
+      if (/uber|careem|taxi|fuel|gas|بنزين|مواصلات|وقود|سيارة/.test(s)) return lang === "ar" ? "نقل ووقود" : "Transport & Fuel";
+      if (/office|software|hosting|domain|tool|أدوات|مكتب|استضافة/.test(s)) return lang === "ar" ? "أعمال وأدوات" : "Business & Tools";
+      return lang === "ar" ? "عام" : "General";
+    }
+
     function saveState() {
       try {
-        const rows = Array.from(tb.querySelectorAll("tr")).map(tr => [0,1,2,3].map(i => tr.children[i]?.textContent.trim() || ""));
+        const rows = Array.from(tb.querySelectorAll("tr")).map(tr =>
+          [0,1,2,3,4].map(i => tr.children[i]?.textContent.trim() || "")
+        );
         localStorage.setItem(KEY, JSON.stringify({ lang, c: cur.value, raw: inp.value, rows }));
       } catch (_) {}
     }
 
-    function refreshStats() {
-      let sum = 0;
+    function refreshTotals() {
+      const byCur = {};
       const rows = Array.from(tb.querySelectorAll("tr"));
       rows.forEach(tr => {
-        sum += parseFloat((tr.children[2]?.textContent || "0").replace(/[^\d.-]/g, "")) || 0;
+        const amt = parseFloat((tr.children[2]?.textContent || "0").replace(/[^\d.-]/g, "")) || 0;
+        const c = (tr.children[3]?.textContent || cur.value).trim() || cur.value;
+        byCur[c] = (byCur[c] || 0) + amt;
         const btn = tr.querySelector(".del");
-        if (btn) btn.textContent = D[lang].del;
+        if (btn) btn.textContent = T[lang].del;
       });
-      document.getElementById("tot").textContent = `${D[lang].tot}: ${sum.toFixed(2)} ${cur.value} (${rows.length})`;
+      const parts = Object.entries(byCur).map(([k, v]) => `${v.toFixed(2)} ${k}`);
+      const summaryText = parts.length ? parts.join(" | ") : `0.00 ${cur.value}`;
+      document.getElementById("tot").textContent = `${T[lang].tot}: ${summaryText} (${rows.length})`;
     }
 
-    function appendRow(dt, desc, amt, cVal) {
+    function appendRow(dt, desc, amt, cVal, catVal) {
       const tr = document.createElement("tr");
-      [dt, desc, Number(amt || 0).toFixed(2), cVal || cur.value].forEach((val, idx) => {
+      const finalCat = catVal || guessCategory(desc);
+      [dt, desc, Number(amt || 0).toFixed(2), cVal || cur.value, finalCat].forEach((val, idx) => {
         const td = document.createElement("td");
         td.contentEditable = "true";
         td.textContent = val;
-        td.oninput = () => { if (idx === 2) refreshStats(); saveState(); };
+        td.oninput = () => { if (idx === 2 || idx === 3) refreshTotals(); saveState(); };
         td.onblur = saveState;
         tr.appendChild(td);
       });
@@ -156,33 +246,50 @@
       const del = document.createElement("button");
       del.type = "button";
       del.className = "del";
-      del.textContent = D[lang].del;
-      del.onclick = () => { tr.remove(); refreshStats(); saveState(); };
+      del.textContent = T[lang].del;
+      del.onclick = () => { tr.remove(); refreshTotals(); saveState(); };
       act.appendChild(del);
       tr.appendChild(act);
       tb.appendChild(tr);
+    }
+
+    function parseLineSmart(line) {
+      const dateMatch = line.match(/\b\d{4}[-/]\d{1,2}[-/]\d{1,2}\b|\b\d{1,2}[-/]\d{1,2}[-/]\d{2,4}\b/);
+      const dt = dateMatch ? dateMatch[0] : "";
+      const cVal = findCur(line);
+
+      const lineWithoutDate = dateMatch ? line.replace(dateMatch[0], " ") : line;
+      const amtMatch = lineWithoutDate.match(/(?:[$€£¥]|ج\.م|ر\.س|د\.إ)?\s*\d+(?:,\d{3})*(?:\.\d{1,2})?/);
+      const amt = amtMatch ? (parseFloat(amtMatch[0].replace(/[^\d.]/g, "")) || 0) : 0;
+
+      let desc = lineWithoutDate
+        .replace(amtMatch ? amtMatch[0] : "", " ")
+        .replace(/\b(EGP|SAR|AED|KWD|QAR|BHD|OMR|JOD|MAD|TND|DZD|IQD|LBP|LYD|SDG|YER|USD|EUR|GBP|CAD|AUD|CHF|JPY)\b/gi, " ")
+        .replace(/[$€£¥]|ج\.م|ر\.س|د\.إ|د\.ك|ر\.ق|د\.ب|ر\.ع|د\.أ|د\.م|د\.ت|د\.ج|د\.ع|ل\.ل|د\.ل|ج\.س|ر\.ي/g, " ")
+        .replace(/[|,]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      if (!desc) desc = "-";
+      return { dt, desc, amt, cVal };
     }
 
     function convert() {
       const lines = inp.value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
       tb.innerHTML = "";
       lines.forEach(line => {
-        const p = line.split(/[|,]/).map(x => x.trim());
-        const m = line.match(/\d+(?:\.\d+)?/);
-        const amt = p[2] ? parseFloat(p[2].replace(/[^\d.]/g, "")) || 0 : (m ? parseFloat(m[0]) : 0);
-        const c = findCur(line);
-        const dt = p[0] || "";
-        const desc = p[1] || line.replace(m ? m[0] : "", "").replace(/[|,]/g, " ").trim() || "-";
-        appendRow(dt, desc, amt, c);
+        const item = parseLineSmart(line);
+        appendRow(item.dt, item.desc, item.amt, item.cVal);
       });
-      refreshStats();
+      refreshTotals();
       saveState();
-      st.textContent = lines.length ? D[lang].ok : "";
+      st.textContent = lines.length ? T[lang].ok : "";
     }
 
-    function setLangText() {
-      const x = D[lang];
-      document.documentElement.lang = lang; document.documentElement.dir = x.dir;
+    function applyLang() {
+      const x = T[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = x.dir;
       document.getElementById("langBtn").textContent = x.btn;
       document.getElementById("sub").textContent = x.sub;
       document.getElementById("lbl").textContent = x.lbl;
@@ -193,28 +300,44 @@
       document.getElementById("copyBtn").textContent = x.copy;
       document.getElementById("clrBtn").textContent = x.clr;
       srch.placeholder = x.srch;
-      document.getElementById("h1").textContent = x.h1; document.getElementById("h2").textContent = x.h2;
-      document.getElementById("h3").textContent = x.h3; document.getElementById("h4").textContent = x.h4;
-      document.getElementById("h5").textContent = x.h5;
-      refreshStats();
+      ["h1","h2","h3","h4","h5","h6"].forEach(id => { document.getElementById(id).textContent = x[id]; });
+      refreshTotals();
     }
 
-    document.getElementById("langBtn").onclick = () => { lang = lang === "ar" ? "en" : "ar"; setLangText(); saveState(); };
+    document.querySelectorAll("th[data-col]").forEach(th => {
+      th.onclick = () => {
+        const col = Number(th.dataset.col);
+        const rows = Array.from(tb.querySelectorAll("tr"));
+        rows.sort((a, b) => {
+          const av = a.children[col]?.textContent.trim() || "";
+          const bv = b.children[col]?.textContent.trim() || "";
+          if (col === 2) {
+            return ((parseFloat(av.replace(/[^\d.-]/g, "")) || 0) - (parseFloat(bv.replace(/[^\d.-]/g, "")) || 0)) * sortDir;
+          }
+          return av.localeCompare(bv, lang === "ar" ? "ar" : "en") * sortDir;
+        });
+        sortDir *= -1;
+        rows.forEach(r => tb.appendChild(r));
+        saveState();
+      };
+    });
+
+    document.getElementById("langBtn").onclick = () => { lang = lang === "ar" ? "en" : "ar"; applyLang(); saveState(); };
     document.getElementById("sampBtn").onclick = () => {
-      inp.value = "2026-11-29 | سوبرماركت | 250 EGP\n2026-11-29 | اشتراك إنترنت | 150 SAR\n2026-11-29 | Coffee Shop | $5.50";
+      inp.value = "2026-11-29 | سوبرماركت | 250 EGP\n2026-11-29 | اشتراك إنترنت | 150 SAR\nCoffee Shop | $5.50 | 2026-11-29";
       convert();
     };
     document.getElementById("convBtn").onclick = convert;
-    cur.onchange = () => { refreshStats(); saveState(); };
+    cur.onchange = () => { refreshTotals(); saveState(); };
     inp.oninput = saveState;
 
     document.getElementById("addBtn").onclick = () => {
       appendRow(new Date().toISOString().slice(0, 10), "-", "0.00", cur.value);
-      refreshStats(); saveState(); st.textContent = D[lang].added;
+      refreshTotals(); saveState(); st.textContent = T[lang].added;
     };
 
     document.getElementById("clrBtn").onclick = () => {
-      inp.value = ""; tb.innerHTML = ""; refreshStats(); saveState(); st.textContent = D[lang].cleared;
+      inp.value = ""; tb.innerHTML = ""; refreshTotals(); saveState(); st.textContent = T[lang].cleared;
     };
 
     srch.oninput = () => {
@@ -225,17 +348,22 @@
     };
 
     document.getElementById("copyBtn").onclick = async () => {
-      const lines = Array.from(tb.querySelectorAll("tr")).map(tr => [0,1,2,3].map(i => tr.children[i]?.textContent.trim() || "").join("\t"));
+      const lines = Array.from(tb.querySelectorAll("tr")).map(tr =>
+        [0,1,2,3,4].map(i => tr.children[i]?.textContent.trim() || "").join("\t")
+      );
       if (!lines.length) return;
-      const text = [[D[lang].h1, D[lang].h2, D[lang].h3, D[lang].h4].join("\t"), ...lines].join("\n");
-      try { await navigator.clipboard.writeText(text); } catch (_) {}
-      st.textContent = D[lang].copied;
+      const hdr = [T[lang].h1, T[lang].h2, T[lang].h3, T[lang].h4, T[lang].h5].map(s => s.replace(" ↕", "")).join("\t");
+      try { await navigator.clipboard.writeText([hdr, ...lines].join("\n")); } catch (_) {}
+      st.textContent = T[lang].copied;
     };
 
     document.getElementById("dlBtn").onclick = () => {
-      const rows = Array.from(tb.querySelectorAll("tr")).map(tr => [0,1,2,3].map(i => `"${(tr.children[i]?.textContent.trim() || "").replace(/"/g, '""')}"`).join(","));
+      const rows = Array.from(tb.querySelectorAll("tr")).map(tr =>
+        [0,1,2,3,4].map(i => `"${(tr.children[i]?.textContent.trim() || "").replace(/"/g, '""')}"`).join(",")
+      );
       if (!rows.length) return;
-      const csv = "\uFEFF" + [[D[lang].h1, D[lang].h2, D[lang].h3, D[lang].h4].join(","), ...rows].join("\n");
+      const hdr = [T[lang].h1, T[lang].h2, T[lang].h3, T[lang].h4, T[lang].h5].map(s => `"${s.replace(" ↕", "")}"`).join(",");
+      const csv = "\uFEFF" + [hdr, ...rows].join("\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
       a.download = "receiptflow-expenses.csv";
@@ -248,10 +376,10 @@
         if (s.lang === "en" || s.lang === "ar") lang = s.lang;
         if (s.c) cur.value = s.c;
         inp.value = s.raw || "";
-        if (Array.isArray(s.rows)) s.rows.forEach(r => appendRow(r[0], r[1], r[2], r[3]));
+        if (Array.isArray(s.rows)) s.rows.forEach(r => appendRow(r[0], r[1], r[2], r[3], r[4]));
       }
     } catch (_) {}
-    setLangText();
+    applyLang();
   </script>
 </body>
 </html>
