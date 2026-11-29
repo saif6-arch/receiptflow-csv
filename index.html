@@ -1,297 +1,257 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ReceiptFlow CSV — Receipt to Spreadsheet Converter</title>
+  <title>ReceiptFlow CSV</title>
   <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --border: #334155;
-      --success: #22c55e;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      padding: 20px;
-      line-height: 1.5;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
     }
-    .container { max-width: 900px; margin: 0 auto; }
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
     }
-    h1 { margin: 0; font-size: 1.5rem; }
-    .badge {
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      padding: 4px 10px;
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+    .subtitle {
+      display: inline-block;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #93c5fd;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 14px;
     }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: #1e293b;
+      border: 1px solid #334155;
       border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 18px;
+      padding: 14px;
+      margin-bottom: 16px;
     }
     textarea {
       width: 100%;
       min-height: 140px;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
+      box-sizing: border-box;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #475569;
       border-radius: 8px;
-      padding: 12px;
-      font-size: 0.95rem;
+      padding: 10px;
+      font-size: 14px;
+      margin: 8px 0 12px;
       resize: vertical;
     }
-    .actions {
+    .btns {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
+      gap: 8px;
     }
-    button, a.btn {
-      background: var(--accent);
-      color: #0f172a;
+    button {
       border: none;
       border-radius: 8px;
-      padding: 10px 16px;
-      font-weight: 700;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
       cursor: pointer;
-      text-decoration: none;
-      font-size: 0.9rem;
     }
-    button.secondary, a.btn.secondary {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
+    .btn-primary {
+      background: #38bdf8;
+      color: #082f49;
+    }
+    .btn-secondary {
+      background: #334155;
+      color: #f8fafc;
+    }
+    .status {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #38bdf8;
+      min-height: 18px;
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 12px;
-      font-size: 0.9rem;
+      margin-top: 10px;
+      font-size: 14px;
     }
     th, td {
-      border: 1px solid var(--border);
-      padding: 8px 10px;
-      text-align: left;
+      border: 1px solid #334155;
+      padding: 8px;
+      text-align: right;
     }
-    th { background: rgba(15, 23, 42, 0.6); color: var(--accent); }
+    th {
+      background: #0f172a;
+      color: #93c5fd;
+    }
     td[contenteditable="true"]:focus {
-      outline: 2px solid var(--accent);
-      background: rgba(56, 189, 248, 0.08);
+      outline: 2px solid #38bdf8;
+      background: #0f172a;
     }
-    .status { color: var(--success); font-size: 0.85rem; margin-top: 8px; min-height: 20px; }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="top-bar">
-      <div>
-        <h1 id="title">ReceiptFlow CSV</h1>
-        <span class="badge" id="subtitle">Turn receipts & expenses into clean CSV sheets</span>
-      </div>
-      <div>
-        <button class="secondary" onclick="toggleLang()" id="langBtn">العربية</button>
-        <a class="btn" id="proBtn" href="https://gumroad.com" target="_blank" rel="noopener">Upgrade Pro</a>
-      </div>
-    </div>
+    <h1>ReceiptFlow CSV</h1>
+    <div class="subtitle">حوّل الإيصالات والمصروفات إلى جداول بيانات CSV نظيفة</div>
 
     <div class="card">
-      <label for="rawInput" id="inputLabel">Paste receipt lines or expenses (one per line):</label>
-      <textarea id="rawInput"></textarea>
-      <div class="actions">
-        <button onclick="parseExpenses()" id="parseBtn">Convert to Table</button>
-        <button class="secondary" onclick="loadSample()" id="sampleBtn">Load Sample</button>
-        <button class="secondary" onclick="addRow()" id="addRowBtn">+ Add Row</button>
-        <button onclick="downloadCSV()" id="csvBtn">Download CSV</button>
-        <button class="secondary" onclick="copyTable()" id="copyBtn">Copy Table</button>
+      <label for="rawInput">ألصق إيصالات الدفع أو المصاريف (واحدة في كل سطر):</label>
+      <textarea id="rawInput" placeholder="مثال: 2026-11-28 | Coffee Shop | $5.50"></textarea>
+
+      <div class="btns">
+        <button type="button" class="btn-primary" id="convertBtn">تحويل إلى جدول</button>
+        <button type="button" class="btn-secondary" id="sampleBtn">تحميل عينة</button>
+        <button type="button" class="btn-secondary" id="addRowBtn">+ إضافة صف</button>
+        <button type="button" class="btn-primary" id="downloadBtn">تنزيل ملف CSV</button>
+        <button type="button" class="btn-secondary" id="copyBtn">نسخ الجدول</button>
       </div>
       <div class="status" id="statusMsg"></div>
     </div>
 
     <div class="card">
-      <strong id="tableTitle">Extracted Expenses (click any cell to edit)</strong>
-      <div style="overflow-x:auto;">
-        <table id="resultTable">
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Merchant</th>
-              <th>Category</th>
-              <th>Amount</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="tableBody"></tbody>
-        </table>
-      </div>
+      <div>المصروفات المستخرجة (انقر على أي خلية للتعديل)</div>
+      <table id="expenseTable">
+        <thead>
+          <tr>
+            <th>التاريخ</th>
+            <th>الجهة / الوصف</th>
+            <th>المبلغ</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
     </div>
   </div>
 
   <script>
-    let isArabic = false;
+    const rawInput = document.getElementById("rawInput");
+    const tableBody = document.getElementById("tableBody");
+    const statusMsg = document.getElementById("statusMsg");
 
-    function detectCategory(text) {
-      const t = text.toLowerCase();
-      if (t.includes('uber') || t.includes('taxi') || t.includes('fuel') || t.includes('gas')) return 'Transport';
-      if (t.includes('coffee') || t.includes('food') || t.includes('lunch') || t.includes('dinner')) return 'Meals';
-      if (t.includes('amazon') || t.includes('office') || t.includes('software') || t.includes('host')) return 'Software & Supplies';
-      return 'General';
+    const sampleLines = [
+      "2026-11-28 | Coffee Shop | $5.50",
+      "2026-11-28 | Internet Bill | $25.00",
+      "2026-11-29 | Office Supplies | $14.20"
+    ].join("\n");
+
+    function setStatus(msg) {
+      statusMsg.textContent = msg;
     }
 
-    function extractAmount(line) {
-      const match = line.match(/([$€£]?\s?\d+(?:[.,]\d{1,2})?)/);
-      return match ? match[0].trim() : '0.00';
+    function addRow(dateVal = "", descVal = "", amountVal = "") {
+      const tr = document.createElement("tr");
+      [dateVal, descVal, amountVal].forEach((val) => {
+        const td = document.createElement("td");
+        td.contentEditable = "true";
+        td.textContent = val;
+        tr.appendChild(td);
+      });
+      tableBody.appendChild(tr);
     }
 
-    function extractDate(line) {
-      const match = line.match(/\d{4}-\d{2}-\d{2}|\d{1,2}\/\d{1,2}\/\d{2,4}/);
-      return match ? match[0] : new Date().toISOString().slice(0, 10);
-    }
-
-    function parseExpenses() {
-      const lines = document.getElementById('rawInput').value
-        .split('
-')
-        .map(l => l.trim())
+    function parseAndRender() {
+      const lines = rawInput.value
+        .split(/\r?\n/)
+        .map((line) => line.trim())
         .filter(Boolean);
 
-      const tbody = document.getElementById('tableBody');
-      tbody.innerHTML = '';
+      tableBody.innerHTML = "";
 
       if (!lines.length) {
-        addRow();
+        setStatus("اكتب أو حمّل سطوراً أولاً ثم اضغط تحويل إلى جدول.");
         return;
       }
 
-      lines.forEach(line => {
-        const parts = line.split('|').map(p => p.trim());
-        const date = parts[0] && /\d/.test(parts[0]) ? parts[0] : extractDate(line);
-        const merchant = parts[1] || line.replace(/[$€£]?\s?\d+(?:[.,]\d{1,2})?/g, '').replace(/[|]/g, '').trim() || 'Expense';
-        const amount = parts[2] || extractAmount(line);
-        const category = parts[3] || detectCategory(line);
-        appendRow(date, merchant, category, amount);
+      lines.forEach((line) => {
+        let parts = line.split("|").map((p) => p.trim());
+        if (parts.length < 3) {
+          parts = line.split(",").map((p) => p.trim());
+        }
+        const amountMatch = line.match(/[$€£¥]?\s*\d+(?:\.\d{1,2})?/);
+        const dateVal = parts[0] || "";
+        const amountVal = parts[2] || (amountMatch ? amountMatch[0].trim() : "");
+        const descVal = parts[1] || line.replace(dateVal, "").replace(amountVal, "").replace(/[|,-]/g, " ").trim();
+        addRow(dateVal, descVal, amountVal);
       });
 
-      setStatus(isArabic ? 'تم تحويل البيانات إلى جدول بنجاح.' : 'Converted lines into table.');
-    }
-
-    function appendRow(date = '', merchant = '', category = 'General', amount = '0.00') {
-      const tbody = document.getElementById('tableBody');
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td contenteditable="true">${escapeHtml(date)}</td>
-        <td contenteditable="true">${escapeHtml(merchant)}</td>
-        <td contenteditable="true">${escapeHtml(category)}</td>
-        <td contenteditable="true">${escapeHtml(amount)}</td>
-        <td><button class="secondary" style="padding:4px 8px;font-size:0.8rem;" onclick="this.closest('tr').remove()">X</button></td>
-      `;
-      tbody.appendChild(tr);
-    }
-
-    function addRow() {
-      appendRow(new Date().toISOString().slice(0, 10), 'New Item', 'General', '0.00');
-    }
-
-    function loadSample() {
-      document.getElementById('rawInput').value =
-        "2026-11-20 | Amazon Web Services | $29.00 | Software & Supplies
-" +
-        "2026-11-21 | Client Coffee Meeting | $8.50 | Meals
-" +
-        "2026-11-22 | Airport Uber Ride | $24.00 | Transport";
-      parseExpenses();
+      setStatus(`تم تحويل ${lines.length} سطر إلى جدول بنجاح.`);
     }
 
     function getRowsData() {
-      const rows = [];
-      document.querySelectorAll('#tableBody tr').forEach(tr => {
-        const cells = tr.querySelectorAll('td');
-        if (cells.length >= 4) {
-          rows.push([
-            cells[0].innerText.trim(),
-            cells[1].innerText.trim(),
-            cells[2].innerText.trim(),
-            cells[3].innerText.trim()
-          ]);
-        }
-      });
-      return rows;
+      return Array.from(tableBody.querySelectorAll("tr")).map((tr) =>
+        Array.from(tr.querySelectorAll("td")).map((td) => td.textContent.trim())
+      );
     }
 
-    function downloadCSV() {
+    function escapeCsv(cell) {
+      const safe = String(cell ?? "").replace(/"/g, '""');
+      return `"${safe}"`;
+    }
+
+    document.getElementById("sampleBtn").addEventListener("click", () => {
+      rawInput.value = sampleLines;
+      parseAndRender();
+      setStatus("تم تحميل العينة وتحويلها إلى جدول.");
+    });
+
+    document.getElementById("convertBtn").addEventListener("click", parseAndRender);
+
+    document.getElementById("addRowBtn").addEventListener("click", () => {
+      addRow("", "", "");
+      setStatus("تمت إضافة صف جديد قابل للتعديل.");
+    });
+
+    document.getElementById("downloadBtn").addEventListener("click", () => {
       const rows = getRowsData();
-      if (!rows.length) parseExpenses();
-      const finalRows = getRowsData();
-      const csvLines = [['Date', 'Merchant', 'Category', 'Amount'], ...finalRows]
-        .map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
-      const blob = new Blob(['﻿' + csvLines.join('
-')], { type: 'text/csv;charset=utf-8;' });
+      if (!rows.length) {
+        setStatus("الجدول فارغ؛ حوّل بيانات أولاً قبل التنزيل.");
+        return;
+      }
+      const csvLines = [
+        ["Date", "Description", "Amount"].map(escapeCsv).join(","),
+        ...rows.map((r) => r.map(escapeCsv).join(","))
+      ];
+      const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
+      const a = document.createElement("a");
       a.href = url;
-      a.download = 'expenses.csv';
+      a.download = "receiptflow-expenses.csv";
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      setStatus(isArabic ? 'تم تحميل ملف expenses.csv' : 'Downloaded expenses.csv');
-    }
+      setStatus("تم إنشاء وتنزيل ملف CSV بنجاح.");
+    });
 
-    function copyTable() {
+    document.getElementById("copyBtn").addEventListener("click", async () => {
       const rows = getRowsData();
-      const text = [['Date', 'Merchant', 'Category', 'Amount'], ...rows]
-        .map(r => r.join('	')).join('
-');
-      navigator.clipboard.writeText(text).then(() => {
-        setStatus(isArabic ? 'تم نسخ الجدول للصق في إكسل أو شيتس.' : 'Table copied for Excel or Sheets.');
-      });
-    }
-
-    function toggleLang() {
-      isArabic = !isArabic;
-      document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
-      document.getElementById('langBtn').innerText = isArabic ? 'English' : 'العربية';
-      document.getElementById('title').innerText = isArabic ? 'محوّل الفواتير إلى CSV' : 'ReceiptFlow CSV';
-      document.getElementById('subtitle').innerText = isArabic ? 'حوّل الفواتير والمصاريف إلى ملف جدول منظم' : 'Turn receipts & expenses into clean CSV sheets';
-      document.getElementById('proBtn').innerText = isArabic ? 'النسخة الاحترافية' : 'Upgrade Pro';
-      document.getElementById('inputLabel').innerText = isArabic ? 'الصق بيانات الفواتير أو المصاريف (سطر لكل بند):' : 'Paste receipt lines or expenses (one per line):';
-      document.getElementById('parseBtn').innerText = isArabic ? 'تحويل إلى جدول' : 'Convert to Table';
-      document.getElementById('sampleBtn').innerText = isArabic ? 'تجربة بيانات جاهزة' : 'Load Sample';
-      document.getElementById('addRowBtn').innerText = isArabic ? '+ إضافة صف' : '+ Add Row';
-      document.getElementById('csvBtn').innerText = isArabic ? 'تحميل ملف CSV' : 'Download CSV';
-      document.getElementById('copyBtn').innerText = isArabic ? 'نسخ الجدول' : 'Copy Table';
-      document.getElementById('tableTitle').innerText = isArabic ? 'البيانات المستخرجة (اضغط على أي خانة لتعديلها)' : 'Extracted Expenses (click any cell to edit)';
-    }
-
-    function setStatus(msg) {
-      document.getElementById('statusMsg').innerText = msg;
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    loadSample();
+      if (!rows.length) {
+        setStatus("الجدول فارغ؛ لا يوجد شيء لنسخه.");
+        return;
+      }
+      const tsv = ["Date\tDescription\tAmount", ...rows.map((r) => r.join("\t"))].join("\n");
+      try {
+        await navigator.clipboard.writeText(tsv);
+        setStatus("تم نسخ الجدول إلى الحافظة.");
+      } catch {
+        const temp = document.createElement("textarea");
+        temp.value = tsv;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        setStatus("تم نسخ الجدول إلى الحافظة.");
+      }
+    });
   </script>
 </body>
 </html>
