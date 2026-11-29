@@ -3,255 +3,255 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ReceiptFlow CSV</title>
+  <title>ReceiptFlow CSV Pro</title>
   <style>
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 16px;
-    }
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 24px;
-    }
-    .subtitle {
-      display: inline-block;
-      background: #1e293b;
-      border: 1px solid #334155;
-      color: #93c5fd;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      margin-bottom: 14px;
-    }
-    .card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 16px;
-    }
-    textarea {
-      width: 100%;
-      min-height: 140px;
-      box-sizing: border-box;
-      background: #0f172a;
-      color: #f8fafc;
-      border: 1px solid #475569;
-      border-radius: 8px;
-      padding: 10px;
-      font-size: 14px;
-      margin: 8px 0 12px;
-      resize: vertical;
-    }
-    .btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    button {
-      border: none;
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-primary {
-      background: #38bdf8;
-      color: #082f49;
-    }
-    .btn-secondary {
-      background: #334155;
-      color: #f8fafc;
-    }
-    .status {
-      margin-top: 10px;
-      font-size: 13px;
-      color: #38bdf8;
-      min-height: 18px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 14px;
-    }
-    th, td {
-      border: 1px solid #334155;
-      padding: 8px;
-      text-align: right;
-    }
-    th {
-      background: #0f172a;
-      color: #93c5fd;
-    }
-    td[contenteditable="true"]:focus {
-      outline: 2px solid #38bdf8;
-      background: #0f172a;
-    }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #070d19; color: #f8fafc; padding: 14px; }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    h1 { margin: 0; font-size: 24px; }
+    .sub { color: #94a3b8; font-size: 13px; margin: 3px 0 0; }
+    .bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    select, input, button { border-radius: 9px; padding: 9px 12px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid #253454; font-family: inherit; }
+    select, input { background: #0f172a; color: #f8fafc; }
+    input { cursor: text; }
+    .card { background: #0f172a; border: 1px solid #253454; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    textarea { width: 100%; min-height: 115px; box-sizing: border-box; background: #070d19; color: #f8fafc; border: 1px solid #334155; border-radius: 10px; padding: 10px; font-size: 14px; margin: 8px 0 10px; font-family: inherit; }
+    .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .main { background: #38bdf8; color: #041c2c; border: none; }
+    .alt { background: #162036; color: #f8fafc; }
+    .del { background: #3b1620; color: #fda4af; border: 1px solid #881337; padding: 5px 9px; font-size: 12px; }
+    .head-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .total { font-size: 15px; font-weight: 800; color: #38bdf8; }
+    .tbl-box { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border: 1px solid #253454; padding: 8px; text-align: inherit; white-space: nowrap; }
+    th { background: #162036; color: #bae6fd; }
+    #st { margin-top: 8px; font-size: 13px; color: #34d399; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>ReceiptFlow CSV</h1>
-    <div class="subtitle">حوّل الإيصالات والمصروفات إلى جداول بيانات CSV نظيفة</div>
-
-    <div class="card">
-      <label for="rawInput">ألصق إيصالات الدفع أو المصاريف (واحدة في كل سطر):</label>
-      <textarea id="rawInput" placeholder="مثال: 2026-11-28 | Coffee Shop | $5.50"></textarea>
-
-      <div class="btns">
-        <button type="button" class="btn-primary" id="convertBtn">تحويل إلى جدول</button>
-        <button type="button" class="btn-secondary" id="sampleBtn">تحميل عينة</button>
-        <button type="button" class="btn-secondary" id="addRowBtn">+ إضافة صف</button>
-        <button type="button" class="btn-primary" id="downloadBtn">تنزيل ملف CSV</button>
-        <button type="button" class="btn-secondary" id="copyBtn">نسخ الجدول</button>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>ReceiptFlow CSV</h1>
+        <p class="sub" id="sub">أداة ذكية لتحويل الإيصالات والمصروفات إلى CSV بجميع العملات</p>
       </div>
-      <div class="status" id="statusMsg"></div>
+      <div class="bar">
+        <select id="cur">
+          <option value="EGP">جنيه مصري (EGP)</option>
+          <option value="SAR">ريال سعودي (SAR)</option>
+          <option value="AED">درهم إماراتي (AED)</option>
+          <option value="KWD">دينار كويتي (KWD)</option>
+          <option value="QAR">ريال قطري (QAR)</option>
+          <option value="BHD">دينار بحريني (BHD)</option>
+          <option value="OMR">ريال عماني (OMR)</option>
+          <option value="JOD">دينار أردني (JOD)</option>
+          <option value="MAD">درهم مغربي (MAD)</option>
+          <option value="TND">دينار تونسي (TND)</option>
+          <option value="DZD">دينار جزائري (DZD)</option>
+          <option value="IQD">دينار عراقي (IQD)</option>
+          <option value="LBP">ليرة لبنانية (LBP)</option>
+          <option value="LYD">دينار ليبي (LYD)</option>
+          <option value="SDG">جنيه سوداني (SDG)</option>
+          <option value="YER">ريال يمني (YER)</option>
+          <option value="USD">دولار أمريكي (USD)</option>
+          <option value="EUR">يورو (EUR)</option>
+          <option value="GBP">جنيه إسترليني (GBP)</option>
+          <option value="CAD">دولار كندي (CAD)</option>
+          <option value="AUD">دولار أسترالي (AUD)</option>
+          <option value="CHF">فرنك سويسري (CHF)</option>
+          <option value="JPY">ين ياباني (JPY)</option>
+        </select>
+        <button type="button" class="alt" id="langBtn">English</button>
+      </div>
     </div>
 
     <div class="card">
-      <div>المصروفات المستخرجة (انقر على أي خلية للتعديل)</div>
-      <table id="expenseTable">
-        <thead>
-          <tr>
-            <th>التاريخ</th>
-            <th>الجهة / الوصف</th>
-            <th>المبلغ</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody"></tbody>
-      </table>
+      <label id="lbl" for="inp">ألصق الإيصالات أو المصاريف (سطر لكل عملية):</label>
+      <textarea id="inp" placeholder="2026-11-29 | سوبرماركت | 250 EGP"></textarea>
+      <div class="btns">
+        <button type="button" class="main" id="convBtn">تحويل إلى جدول</button>
+        <button type="button" class="alt" id="sampBtn">تحميل عينة</button>
+        <button type="button" class="alt" id="addBtn">+ إضافة صف</button>
+        <button type="button" class="main" id="dlBtn">تنزيل CSV</button>
+        <button type="button" class="alt" id="copyBtn">نسخ الجدول</button>
+        <button type="button" class="alt" id="clrBtn">مسح الكل</button>
+      </div>
+      <div id="st"></div>
+    </div>
+
+    <div class="card">
+      <div class="head-row">
+        <div class="total" id="tot">الإجمالي: 0.00 EGP (0)</div>
+        <input type="text" id="srch" placeholder="بحث في الجدول..." />
+      </div>
+      <div class="tbl-box">
+        <table>
+          <thead>
+            <tr>
+              <th id="h1">التاريخ</th>
+              <th id="h2">الجهة / الوصف</th>
+              <th id="h3">المبلغ</th>
+              <th id="h4">العملة</th>
+              <th id="h5">إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="tb"></tbody>
+        </table>
+      </div>
     </div>
   </div>
 
   <script>
-    const rawInput = document.getElementById("rawInput");
-    const tableBody = document.getElementById("tableBody");
-    const statusMsg = document.getElementById("statusMsg");
+    const KEY = "receiptflow_v3_data";
+    let lang = "ar";
+    const D = {
+      ar: { dir: "rtl", btn: "English", sub: "أداة ذكية لتحويل الإيصالات والمصروفات إلى CSV بجميع العملات", lbl: "ألصق الإيصالات أو المصاريف (سطر لكل عملية):", conv: "تحويل إلى جدول", samp: "تحميل عينة", add: "+ إضافة صف", dl: "تنزيل CSV", copy: "نسخ الجدول", clr: "مسح الكل", srch: "بحث في الجدول...", tot: "الإجمالي", h1: "التاريخ", h2: "الجهة / الوصف", h3: "المبلغ", h4: "العملة", h5: "إجراء", del: "حذف", ok: "تم التحويل بنجاح.", added: "تمت إضافة صف.", copied: "تم نسخ الجدول.", cleared: "تم مسح الكل." },
+      en: { dir: "ltr", btn: "العربية", sub: "Smart receipt & expense to CSV converter across all currencies", lbl: "Paste receipts or expenses (one per line):", conv: "Convert to Table", samp: "Load Sample", add: "+ Add Row", dl: "Download CSV", copy: "Copy Table", clr: "Clear All", srch: "Search table...", tot: "Total", h1: "Date", h2: "Description", h3: "Amount", h4: "Currency", h5: "Action", del: "Delete", ok: "Converted successfully.", added: "Row added.", copied: "Table copied.", cleared: "Cleared all." }
+    };
 
-    const sampleLines = [
-      "2026-11-28 | Coffee Shop | $5.50",
-      "2026-11-28 | Internet Bill | $25.00",
-      "2026-11-29 | Office Supplies | $14.20"
-    ].join("\n");
+    const inp = document.getElementById("inp"), tb = document.getElementById("tb"), cur = document.getElementById("cur"), st = document.getElementById("st"), srch = document.getElementById("srch");
 
-    function setStatus(msg) {
-      statusMsg.textContent = msg;
+    function findCur(line) {
+      const u = line.toUpperCase();
+      for (const c of ["EGP","SAR","AED","KWD","QAR","BHD","OMR","JOD","MAD","TND","DZD","IQD","LBP","LYD","SDG","YER","USD","EUR","GBP","CAD","AUD","CHF","JPY"]) {
+        if (u.includes(c)) return c;
+      }
+      if (line.includes("ج.م")) return "EGP";
+      if (line.includes("$")) return "USD";
+      if (line.includes("€")) return "EUR";
+      if (line.includes("£")) return "GBP";
+      return cur.value;
     }
 
-    function addRow(dateVal = "", descVal = "", amountVal = "") {
+    function saveState() {
+      try {
+        const rows = Array.from(tb.querySelectorAll("tr")).map(tr => [0,1,2,3].map(i => tr.children[i]?.textContent.trim() || ""));
+        localStorage.setItem(KEY, JSON.stringify({ lang, c: cur.value, raw: inp.value, rows }));
+      } catch (_) {}
+    }
+
+    function refreshStats() {
+      let sum = 0;
+      const rows = Array.from(tb.querySelectorAll("tr"));
+      rows.forEach(tr => {
+        sum += parseFloat((tr.children[2]?.textContent || "0").replace(/[^\d.-]/g, "")) || 0;
+        const btn = tr.querySelector(".del");
+        if (btn) btn.textContent = D[lang].del;
+      });
+      document.getElementById("tot").textContent = `${D[lang].tot}: ${sum.toFixed(2)} ${cur.value} (${rows.length})`;
+    }
+
+    function appendRow(dt, desc, amt, cVal) {
       const tr = document.createElement("tr");
-      [dateVal, descVal, amountVal].forEach((val) => {
+      [dt, desc, Number(amt || 0).toFixed(2), cVal || cur.value].forEach((val, idx) => {
         const td = document.createElement("td");
         td.contentEditable = "true";
         td.textContent = val;
+        td.oninput = () => { if (idx === 2) refreshStats(); saveState(); };
+        td.onblur = saveState;
         tr.appendChild(td);
       });
-      tableBody.appendChild(tr);
+      const act = document.createElement("td");
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "del";
+      del.textContent = D[lang].del;
+      del.onclick = () => { tr.remove(); refreshStats(); saveState(); };
+      act.appendChild(del);
+      tr.appendChild(act);
+      tb.appendChild(tr);
     }
 
-    function parseAndRender() {
-      const lines = rawInput.value
-        .split(/\r?\n/)
-        .map((line) => line.trim())
-        .filter(Boolean);
-
-      tableBody.innerHTML = "";
-
-      if (!lines.length) {
-        setStatus("اكتب أو حمّل سطوراً أولاً ثم اضغط تحويل إلى جدول.");
-        return;
-      }
-
-      lines.forEach((line) => {
-        let parts = line.split("|").map((p) => p.trim());
-        if (parts.length < 3) {
-          parts = line.split(",").map((p) => p.trim());
-        }
-        const amountMatch = line.match(/[$€£¥]?\s*\d+(?:\.\d{1,2})?/);
-        const dateVal = parts[0] || "";
-        const amountVal = parts[2] || (amountMatch ? amountMatch[0].trim() : "");
-        const descVal = parts[1] || line.replace(dateVal, "").replace(amountVal, "").replace(/[|,-]/g, " ").trim();
-        addRow(dateVal, descVal, amountVal);
+    function convert() {
+      const lines = inp.value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+      tb.innerHTML = "";
+      lines.forEach(line => {
+        const p = line.split(/[|,]/).map(x => x.trim());
+        const m = line.match(/\d+(?:\.\d+)?/);
+        const amt = p[2] ? parseFloat(p[2].replace(/[^\d.]/g, "")) || 0 : (m ? parseFloat(m[0]) : 0);
+        const c = findCur(line);
+        const dt = p[0] || "";
+        const desc = p[1] || line.replace(m ? m[0] : "", "").replace(/[|,]/g, " ").trim() || "-";
+        appendRow(dt, desc, amt, c);
       });
-
-      setStatus(`تم تحويل ${lines.length} سطر إلى جدول بنجاح.`);
+      refreshStats();
+      saveState();
+      st.textContent = lines.length ? D[lang].ok : "";
     }
 
-    function getRowsData() {
-      return Array.from(tableBody.querySelectorAll("tr")).map((tr) =>
-        Array.from(tr.querySelectorAll("td")).map((td) => td.textContent.trim())
-      );
+    function setLangText() {
+      const x = D[lang];
+      document.documentElement.lang = lang; document.documentElement.dir = x.dir;
+      document.getElementById("langBtn").textContent = x.btn;
+      document.getElementById("sub").textContent = x.sub;
+      document.getElementById("lbl").textContent = x.lbl;
+      document.getElementById("convBtn").textContent = x.conv;
+      document.getElementById("sampBtn").textContent = x.samp;
+      document.getElementById("addBtn").textContent = x.add;
+      document.getElementById("dlBtn").textContent = x.dl;
+      document.getElementById("copyBtn").textContent = x.copy;
+      document.getElementById("clrBtn").textContent = x.clr;
+      srch.placeholder = x.srch;
+      document.getElementById("h1").textContent = x.h1; document.getElementById("h2").textContent = x.h2;
+      document.getElementById("h3").textContent = x.h3; document.getElementById("h4").textContent = x.h4;
+      document.getElementById("h5").textContent = x.h5;
+      refreshStats();
     }
 
-    function escapeCsv(cell) {
-      const safe = String(cell ?? "").replace(/"/g, '""');
-      return `"${safe}"`;
-    }
+    document.getElementById("langBtn").onclick = () => { lang = lang === "ar" ? "en" : "ar"; setLangText(); saveState(); };
+    document.getElementById("sampBtn").onclick = () => {
+      inp.value = "2026-11-29 | سوبرماركت | 250 EGP\n2026-11-29 | اشتراك إنترنت | 150 SAR\n2026-11-29 | Coffee Shop | $5.50";
+      convert();
+    };
+    document.getElementById("convBtn").onclick = convert;
+    cur.onchange = () => { refreshStats(); saveState(); };
+    inp.oninput = saveState;
 
-    document.getElementById("sampleBtn").addEventListener("click", () => {
-      rawInput.value = sampleLines;
-      parseAndRender();
-      setStatus("تم تحميل العينة وتحويلها إلى جدول.");
-    });
+    document.getElementById("addBtn").onclick = () => {
+      appendRow(new Date().toISOString().slice(0, 10), "-", "0.00", cur.value);
+      refreshStats(); saveState(); st.textContent = D[lang].added;
+    };
 
-    document.getElementById("convertBtn").addEventListener("click", parseAndRender);
+    document.getElementById("clrBtn").onclick = () => {
+      inp.value = ""; tb.innerHTML = ""; refreshStats(); saveState(); st.textContent = D[lang].cleared;
+    };
 
-    document.getElementById("addRowBtn").addEventListener("click", () => {
-      addRow("", "", "");
-      setStatus("تمت إضافة صف جديد قابل للتعديل.");
-    });
+    srch.oninput = () => {
+      const q = srch.value.trim().toLowerCase();
+      Array.from(tb.querySelectorAll("tr")).forEach(tr => {
+        tr.style.display = !q || tr.textContent.toLowerCase().includes(q) ? "" : "none";
+      });
+    };
 
-    document.getElementById("downloadBtn").addEventListener("click", () => {
-      const rows = getRowsData();
-      if (!rows.length) {
-        setStatus("الجدول فارغ؛ حوّل بيانات أولاً قبل التنزيل.");
-        return;
-      }
-      const csvLines = [
-        ["Date", "Description", "Amount"].map(escapeCsv).join(","),
-        ...rows.map((r) => r.map(escapeCsv).join(","))
-      ];
-      const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
+    document.getElementById("copyBtn").onclick = async () => {
+      const lines = Array.from(tb.querySelectorAll("tr")).map(tr => [0,1,2,3].map(i => tr.children[i]?.textContent.trim() || "").join("\t"));
+      if (!lines.length) return;
+      const text = [[D[lang].h1, D[lang].h2, D[lang].h3, D[lang].h4].join("\t"), ...lines].join("\n");
+      try { await navigator.clipboard.writeText(text); } catch (_) {}
+      st.textContent = D[lang].copied;
+    };
+
+    document.getElementById("dlBtn").onclick = () => {
+      const rows = Array.from(tb.querySelectorAll("tr")).map(tr => [0,1,2,3].map(i => `"${(tr.children[i]?.textContent.trim() || "").replace(/"/g, '""')}"`).join(","));
+      if (!rows.length) return;
+      const csv = "\uFEFF" + [[D[lang].h1, D[lang].h2, D[lang].h3, D[lang].h4].join(","), ...rows].join("\n");
       const a = document.createElement("a");
-      a.href = url;
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
       a.download = "receiptflow-expenses.csv";
-      document.body.appendChild(a);
       a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      setStatus("تم إنشاء وتنزيل ملف CSV بنجاح.");
-    });
+    };
 
-    document.getElementById("copyBtn").addEventListener("click", async () => {
-      const rows = getRowsData();
-      if (!rows.length) {
-        setStatus("الجدول فارغ؛ لا يوجد شيء لنسخه.");
-        return;
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (s) {
+        if (s.lang === "en" || s.lang === "ar") lang = s.lang;
+        if (s.c) cur.value = s.c;
+        inp.value = s.raw || "";
+        if (Array.isArray(s.rows)) s.rows.forEach(r => appendRow(r[0], r[1], r[2], r[3]));
       }
-      const tsv = ["Date\tDescription\tAmount", ...rows.map((r) => r.join("\t"))].join("\n");
-      try {
-        await navigator.clipboard.writeText(tsv);
-        setStatus("تم نسخ الجدول إلى الحافظة.");
-      } catch {
-        const temp = document.createElement("textarea");
-        temp.value = tsv;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand("copy");
-        document.body.removeChild(temp);
-        setStatus("تم نسخ الجدول إلى الحافظة.");
-      }
-    });
+    } catch (_) {}
+    setLangText();
   </script>
 </body>
 </html>
